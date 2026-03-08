@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartoon Character Creator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  h1 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 48px;
+  }
+  .creators {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+  }
+  .creator-btn {
+    padding: 18px 36px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #f8c8dc;
+    color: #1a1a2e;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .creator-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(248, 200, 220, 0.4);
+  }
+</style>
+</head>
+<body>
+  <h1>Cartoon Character Creator</h1>
+  <div class="creators">
+    <a href="cat-creator.html"><button class="creator-btn">Cat Creator</button></a>
+    <a href="dog-creator.html"><button class="creator-btn">Dog Creator</button></a>
+  </div>
+</body>
+</html>
