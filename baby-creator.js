@@ -262,21 +262,7 @@ function draw() {
   // ── Hair behind head ──
   if (state.hairStyle !== 'none') drawHairBack(cx, cy);
 
-  // ── Head ──
-  ctx.save();
-  ctx.fillStyle = skin;
-  ctx.beginPath();
-  ctx.ellipse(cx, cy, 95, 90, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = darken(skin, 30);
-  ctx.lineWidth = 3;
-  ctx.stroke();
-  ctx.restore();
-
-  // ── Hair on top ──
-  if (state.hairStyle !== 'none') drawHairFront(cx, cy);
-
-  // ── Ears ──
+  // ── Ears (behind head, in front of hair) ──
   for (let side = -1; side <= 1; side += 2) {
     ctx.save();
     ctx.fillStyle = skin;
@@ -293,6 +279,20 @@ function draw() {
     ctx.fill();
     ctx.restore();
   }
+
+  // ── Head ──
+  ctx.save();
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 95, 90, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = darken(skin, 30);
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+
+  // ── Hair on top ──
+  if (state.hairStyle !== 'none') drawHairFront(cx, cy);
 
   // ── Face ──
   // Eyes
@@ -480,21 +480,36 @@ function drawHairFront(cx, cy) {
   }
 
   if (state.hairStyle === 'tuft') {
-    // Single cute tuft on top
+    // Natural baby tuft - several soft strands swooping to one side
+    ctx.strokeStyle = darken(hair, 20);
+    ctx.lineWidth = 1;
+    // Main tuft volume
     ctx.beginPath();
-    ctx.moveTo(cx - 15, cy - 82);
-    ctx.bezierCurveTo(cx - 20, cy - 110, cx - 5, cy - 125, cx, cy - 130);
-    ctx.bezierCurveTo(cx + 5, cy - 125, cx + 20, cy - 110, cx + 15, cy - 82);
-    ctx.bezierCurveTo(cx + 8, cy - 88, cx - 8, cy - 88, cx - 15, cy - 82);
+    ctx.moveTo(cx - 25, cy - 80);
+    ctx.bezierCurveTo(cx - 30, cy - 100, cx - 10, cy - 115, cx + 5, cy - 112);
+    ctx.bezierCurveTo(cx + 20, cy - 110, cx + 30, cy - 100, cx + 25, cy - 82);
+    ctx.bezierCurveTo(cx + 15, cy - 90, cx - 5, cy - 92, cx - 25, cy - 80);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = darken(hair, 30);
+    // Individual strands
+    ctx.strokeStyle = darken(hair, 25);
     ctx.lineWidth = 2;
-    ctx.stroke();
-    // Tuft line
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(cx, cy - 85);
-    ctx.lineTo(cx, cy - 120);
+    ctx.moveTo(cx - 15, cy - 82);
+    ctx.bezierCurveTo(cx - 18, cy - 100, cx - 5, cy - 112, cx + 8, cy - 108);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 5, cy - 84);
+    ctx.bezierCurveTo(cx - 2, cy - 100, cx + 10, cy - 110, cx + 18, cy - 104);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy - 83);
+    ctx.bezierCurveTo(cx + 12, cy - 98, cx + 22, cy - 105, cx + 25, cy - 96);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 22, cy - 78);
+    ctx.bezierCurveTo(cx - 28, cy - 95, cx - 15, cy - 108, cx, cy - 110);
     ctx.stroke();
   }
 
@@ -587,15 +602,15 @@ function drawBow(cx, cy) {
 
 function drawBib(cx, cy) {
   ctx.save();
-  const by = cy + 60;
+  const by = cy + 55;
   // Bib shape
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.moveTo(cx - 40, by - 10);
-  ctx.bezierCurveTo(cx - 45, by + 10, cx - 35, by + 50, cx, by + 55);
-  ctx.bezierCurveTo(cx + 35, by + 50, cx + 45, by + 10, cx + 40, by - 10);
-  ctx.bezierCurveTo(cx + 30, by - 5, cx + 15, by - 8, cx, by - 8);
-  ctx.bezierCurveTo(cx - 15, by - 8, cx - 30, by - 5, cx - 40, by - 10);
+  ctx.moveTo(cx - 55, by - 12);
+  ctx.bezierCurveTo(cx - 62, by + 15, cx - 48, by + 70, cx, by + 78);
+  ctx.bezierCurveTo(cx + 48, by + 70, cx + 62, by + 15, cx + 55, by - 12);
+  ctx.bezierCurveTo(cx + 40, by - 6, cx + 18, by - 10, cx, by - 10);
+  ctx.bezierCurveTo(cx - 18, by - 10, cx - 40, by - 6, cx - 55, by - 12);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#E0E0E0';
@@ -605,18 +620,18 @@ function drawBib(cx, cy) {
   ctx.strokeStyle = '#F8BBD0';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(cx - 35, by + 0);
-  ctx.bezierCurveTo(cx - 38, by + 15, cx - 30, by + 42, cx, by + 48);
-  ctx.bezierCurveTo(cx + 30, by + 42, cx + 38, by + 15, cx + 35, by + 0);
+  ctx.moveTo(cx - 48, by + 5);
+  ctx.bezierCurveTo(cx - 52, by + 22, cx - 42, by + 58, cx, by + 68);
+  ctx.bezierCurveTo(cx + 42, by + 58, cx + 52, by + 22, cx + 48, by + 5);
   ctx.stroke();
   // Little star on bib
   ctx.fillStyle = '#F8BBD0';
   ctx.beginPath();
   ctx.save();
-  ctx.translate(cx, by + 22);
+  ctx.translate(cx, by + 32);
   for (let i = 0; i < 5; i++) {
-    ctx.lineTo(Math.cos((i * 4 * Math.PI / 5) - Math.PI / 2) * 8,
-               Math.sin((i * 4 * Math.PI / 5) - Math.PI / 2) * 8);
+    ctx.lineTo(Math.cos((i * 4 * Math.PI / 5) - Math.PI / 2) * 10,
+               Math.sin((i * 4 * Math.PI / 5) - Math.PI / 2) * 10);
   }
   ctx.closePath();
   ctx.fill();
