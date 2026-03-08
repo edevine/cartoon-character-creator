@@ -5,6 +5,7 @@ const ctx = canvas.getContext('2d');
 const state = {
   furColor: '#F4A460',
   eyeColor: '#4FC3F7',
+  eyeColor2: null,
   pattern: 'none',
   patternColor: '#2C2C2C',
   accessories: { bow: false, hat: false, glasses: false, collar: false, whiskerBlush: false, scarf: false }
@@ -15,6 +16,7 @@ const furPalette = [
   { name: 'Sandy',    color: '#F4A460' },
   { name: 'Orange',   color: '#E8833A' },
   { name: 'Ginger',   color: '#D2691E' },
+  { name: 'Brown',    color: '#8B4513' },
   { name: 'Gray',     color: '#9E9E9E' },
   { name: 'Charcoal', color: '#4A4A4A' },
   { name: 'Black',    color: '#2C2C2C' },
@@ -34,6 +36,9 @@ const eyePalette = [
   { name: 'Violet',  color: '#AB47BC' },
   { name: 'Teal',    color: '#26A69A' },
   { name: 'Brown',   color: '#795548' },
+  { name: 'Heterochromia (Blue/Gold)', color: '#4FC3F7', color2: '#FFD54F' },
+  { name: 'Heterochromia (Green/Gold)', color: '#66BB6A', color2: '#FFD54F' },
+  { name: 'Heterochromia (Blue/Brown)', color: '#4FC3F7', color2: '#795548' },
 ];
 
 const patternColorPalette = [
@@ -58,10 +63,17 @@ function buildSwatches(containerId, palette, stateKey) {
   palette.forEach(p => {
     const el = document.createElement('div');
     el.className = 'swatch' + (state[stateKey] === p.color ? ' active' : '');
-    el.style.background = p.color;
+    if (p.color2) {
+      el.style.background = `linear-gradient(135deg, ${p.color} 50%, ${p.color2} 50%)`;
+    } else {
+      el.style.background = p.color;
+    }
     el.title = p.name;
     el.addEventListener('click', () => {
       state[stateKey] = p.color;
+      if (stateKey === 'eyeColor') {
+        state.eyeColor2 = p.color2 || null;
+      }
       container.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
       el.classList.add('active');
       draw();
@@ -287,7 +299,8 @@ function draw() {
     ctx.lineWidth = 2.5;
     ctx.stroke();
     // Iris
-    ctx.fillStyle = eye;
+    const irisColor = (state.eyeColor2 && side === 1) ? state.eyeColor2 : eye;
+    ctx.fillStyle = irisColor;
     ctx.beginPath();
     ctx.ellipse(ex, ey, 13, 14, tilt, 0, Math.PI * 2);
     ctx.fill();
@@ -337,6 +350,9 @@ function draw() {
   ctx.stroke();
   ctx.restore();
 
+  // ── Rosy cheeks (drawn before whiskers so whiskers appear on top) ──
+  if (state.accessories.whiskerBlush) drawBlush(cx, cy);
+
   // Whiskers
   ctx.save();
   ctx.strokeStyle = 'rgba(255,255,255,0.6)';
@@ -353,7 +369,6 @@ function draw() {
   ctx.restore();
 
   // ── Accessories ──
-  if (state.accessories.whiskerBlush) drawBlush(cx, cy);
   if (state.accessories.collar) drawCollar(cx, cy);
   if (state.accessories.bow) drawBow(cx, cy);
   if (state.accessories.hat) drawHat(cx, cy);
