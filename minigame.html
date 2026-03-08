@@ -942,6 +942,8 @@
 
   function selectCharacter(previewId) {
     document.getElementById('selectScreen').style.display = 'none';
+    document.body.style.justifyContent = 'flex-start';
+    document.body.style.paddingTop = '80px';
     document.getElementById('gameArea').style.display = 'flex';
     const preview = document.getElementById(previewId);
     const gameCanvas = document.getElementById('gameCanvas');
@@ -1096,6 +1098,8 @@
 
   // ── Restart ──
   function resetToCharacterSelect() {
+    document.body.style.justifyContent = 'center';
+    document.body.style.paddingTop = '0';
     document.getElementById('gameArea').style.display = 'none';
     document.getElementById('petName').style.display = 'none';
     document.getElementById('petName').textContent = '';

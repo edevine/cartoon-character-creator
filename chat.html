@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Chat</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: drift linear infinite; }
+  @keyframes drift {
+    0% { transform: translate(0, 0); opacity: 0.05; }
+    25% { opacity: 0.25; }
+    50% { transform: translate(15px, -20px); opacity: 0.08; }
+    75% { opacity: 0.22; }
+    100% { transform: translate(0, 0); opacity: 0.05; }
+  }
+  h1, .chat-options, .btn-back { position: relative; z-index: 1; }
+  h1 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 48px;
+  }
+  .chat-options {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .chat-btn {
+    padding: 18px 36px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #b8d8f8;
+    color: #1a1a2e;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .chat-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(184, 216, 248, 0.4);
+  }
+  .btn-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #2a2a4a;
+    color: #eee;
+    border: 2px solid #b8d8f8;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background .15s;
+    z-index: 1;
+  }
+  .btn-back:hover { background: #3a3a5a; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<a href="index.html" class="btn-back">Back</a>
+<h1>Character Chat</h1>
+<div class="chat-options">
+  <button class="chat-btn" id="dogChatBtn">Dog Chat</button>
+  <button class="chat-btn" id="catChatBtn">Cat Chat</button>
+</div>
+
+<script>
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 6 + 2;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.opacity = Math.random() * 0.2 + 0.05;
+    star.style.animationDuration = (Math.random() * 6 + 4) + 's';
+    star.style.animationDelay = (Math.random() * -10) + 's';
+    stars.appendChild(star);
+  }
+</script>
+</body>
+</html>
