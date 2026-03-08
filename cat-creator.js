@@ -74,7 +74,10 @@ function buildSwatches(containerId, palette, stateKey) {
   const container = document.getElementById(containerId);
   palette.forEach(p => {
     const el = document.createElement('div');
-    el.className = 'swatch' + (state[stateKey] === p.color ? ' active' : '');
+    const isActive = stateKey === 'eyeColor'
+      ? state.eyeColor === p.color && state.eyeColor2 === (p.color2 || null)
+      : state[stateKey] === p.color;
+    el.className = 'swatch' + (isActive ? ' active' : '');
     if (p.color2) {
       el.style.background = `linear-gradient(135deg, ${p.color} 50%, ${p.color2} 50%)`;
     } else {
@@ -300,6 +303,19 @@ function draw() {
     ctx.restore();
   }
 
+  // ── Calico body patch (drawn before head so it appears behind) ──
+  if (state.pattern === 'calico') {
+    const dark = state.patternColor;
+    const info = patternColorPalette.find(p => p.color === dark) || patternColorPalette[0];
+    ctx.save();
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = info.calico2;
+    ctx.beginPath();
+    ctx.ellipse(cx + 40, cy + 80, 35, 30, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   // ── Scarf (drawn before head so it appears behind) ──
   if (state.accessories.scarf) drawScarf(cx, cy);
 
@@ -483,7 +499,6 @@ function drawPattern(cx, cy) {
     const c2 = info.calico2;
     const patches = [
       { x: cx - 50, y: cy - 20, rx: 30, ry: 25, c: dark },
-      { x: cx + 40, y: cy + 80, rx: 35, ry: 30, c: c2 },
       { x: cx - 30, y: cy + 150, rx: 28, ry: 25, c: dark },
       { x: cx + 50, y: cy - 30, rx: 22, ry: 20, c: c2 },
       { x: cx + 20, y: cy + 180, rx: 25, ry: 22, c: dark },
