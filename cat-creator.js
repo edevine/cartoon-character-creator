@@ -145,6 +145,30 @@ function draw() {
   const fur = state.furColor;
   const eye = state.eyeColor;
 
+  // ── Tail (drawn before body so it appears behind) ──
+  // Body ellipse: center (cx, cy+120), radiusX=100, radiusY=130
+  // At x=85 from center: y = 130*sqrt(1-(85/100)^2) ≈ 68, so edge at cy+120-68 = cy+52
+  ctx.save();
+  ctx.strokeStyle = fur;
+  ctx.lineWidth = 26;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx + 85, cy + 85);
+  ctx.bezierCurveTo(cx + 140, cy + 70, cx + 170, cy + 20, cx + 140, cy - 10);
+  ctx.stroke();
+  // Tail outline
+  ctx.strokeStyle = darken(fur, 50);
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx + 85, cy + 72);
+  ctx.bezierCurveTo(cx + 145, cy + 57, cx + 180, cy + 12, cx + 148, cy - 18);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx + 85, cy + 98);
+  ctx.bezierCurveTo(cx + 135, cy + 83, cx + 162, cy + 28, cx + 132, cy - 2);
+  ctx.stroke();
+  ctx.restore();
+
   // ── Body ──
   ctx.save();
   ctx.fillStyle = fur;
@@ -164,28 +188,6 @@ function draw() {
   ctx.beginPath();
   ctx.ellipse(cx, cy + 140, 60, 80, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.restore();
-
-  // ── Tail ──
-  ctx.save();
-  ctx.strokeStyle = fur;
-  ctx.lineWidth = 20;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(cx + 90, cy + 180);
-  ctx.bezierCurveTo(cx + 150, cy + 160, cx + 170, cy + 80, cx + 140, cy + 40);
-  ctx.stroke();
-  // Tail outline
-  ctx.strokeStyle = darken(fur, 50);
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(cx + 90, cy + 170);
-  ctx.bezierCurveTo(cx + 160, cy + 155, cx + 180, cy + 75, cx + 148, cy + 35);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(cx + 90, cy + 190);
-  ctx.bezierCurveTo(cx + 140, cy + 170, cx + 160, cy + 90, cx + 132, cy + 45);
-  ctx.stroke();
   ctx.restore();
 
   // ── Paws (front) ──
@@ -261,35 +263,39 @@ function draw() {
   ctx.fill();
   ctx.restore();
 
-  // Eyes
+  // Eyes (almond-shaped cat eyes with vertical slit pupils)
   for (let side = -1; side <= 1; side += 2) {
     const ex = cx + side * 38, ey = cy - 15;
-    // White
+    const tilt = side * 0.15;
     ctx.save();
+    // Almond eye shape (white)
     ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.ellipse(ex, ey, 24, 26, 0, 0, Math.PI * 2);
+    ctx.moveTo(ex - side * 26, ey + 4);
+    ctx.bezierCurveTo(ex - side * 14, ey - 22, ex + side * 14, ey - 22, ex + side * 26, ey - 2);
+    ctx.bezierCurveTo(ex + side * 14, ey + 16, ex - side * 14, ey + 18, ex - side * 26, ey + 4);
+    ctx.closePath();
     ctx.fill();
     ctx.strokeStyle = darken(fur, 60);
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.5;
     ctx.stroke();
     // Iris
     ctx.fillStyle = eye;
     ctx.beginPath();
-    ctx.ellipse(ex, ey + 2, 16, 18, 0, 0, Math.PI * 2);
+    ctx.ellipse(ex, ey, 16, 17, tilt, 0, Math.PI * 2);
     ctx.fill();
-    // Pupil
+    // Vertical slit pupil
     ctx.fillStyle = '#1a1a1a';
     ctx.beginPath();
-    ctx.ellipse(ex, ey + 3, 8, 12, 0, 0, Math.PI * 2);
+    ctx.ellipse(ex, ey + 1, 4, 14, tilt, 0, Math.PI * 2);
     ctx.fill();
     // Highlight
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.beginPath();
-    ctx.ellipse(ex + 5, ey - 5, 5, 6, -0.3, 0, Math.PI * 2);
+    ctx.ellipse(ex + side * 5, ey - 5, 4, 5, -0.3, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(ex - 3, ey + 6, 2.5, 2.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(ex - side * 2, ey + 6, 2, 2, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
