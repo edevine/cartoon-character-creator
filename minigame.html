@@ -217,6 +217,13 @@
       <button class="drink-btn" data-drink="water" style="background:#81D4FA;color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Water</button>
     </div>
     <p id="drinkResult" style="margin-top:12px;font-size:1rem;font-weight:600;display:none;"></p>
+    <button id="restartBtn" style="display:none;margin-top:14px;background:#EF9A9A;color:#1a1a2e;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Restart</button>
+  </div>
+  <div id="foodBox" style="display:none;margin-top:24px;text-align:center;max-width:340px;">
+    <p id="foodPrompt" style="color:#eee;font-size:1.05rem;margin-bottom:12px;"></p>
+    <div id="foodButtons" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>
+    <p id="foodResult" style="margin-top:12px;font-size:1rem;font-weight:600;display:none;"></p>
+    <button id="foodRestartBtn" style="display:none;margin-top:14px;background:#EF9A9A;color:#1a1a2e;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Restart</button>
   </div>
 </div>
 
@@ -925,12 +932,13 @@
     gCtx.drawImage(preview, 0, 0);
   }
 
-  document.getElementById('pickCat').addEventListener('click', () => selectCharacter('catPreview'));
-  document.getElementById('pickDog').addEventListener('click', () => selectCharacter('dogPreview'));
-  document.getElementById('pickBird').addEventListener('click', () => selectCharacter('birdPreview'));
+  document.getElementById('pickCat').addEventListener('click', () => { selectedAnimal = 'cat'; selectCharacter('catPreview'); });
+  document.getElementById('pickDog').addEventListener('click', () => { selectedAnimal = 'dog'; selectCharacter('dogPreview'); });
+  document.getElementById('pickBird').addEventListener('click', () => { selectedAnimal = 'bird'; selectCharacter('birdPreview'); });
 
   // ── Naming ──
   let petNameValue = '';
+  let selectedAnimal = '';
 
   function submitName() {
     const name = document.getElementById('nameInput').value.trim();
@@ -961,14 +969,94 @@
       if (drink === 'water') {
         resultEl.style.color = '#81C784';
         resultEl.textContent = petNameValue + ' loved the water! Great choice!';
+        setTimeout(() => { document.getElementById('drinkBox').style.display = 'none'; showFoodChallenge(); }, 1000);
       } else {
         resultEl.style.color = '#EF9A9A';
         const drinkName = drink === 'oj' ? 'orange juice' : 'lemonade';
         resultEl.textContent = petNameValue + " didn't like the " + drinkName + '. Animals prefer water!';
+        document.getElementById('restartBtn').style.display = 'inline-block';
       }
       resultEl.style.display = 'block';
     });
   });
+
+  // ── Food challenge ──
+  const foodOptions = {
+    cat: [
+      { label: 'Tuna', value: 'tuna', color: '#F48FB1', correct: true },
+      { label: 'Chocolate', value: 'chocolate', color: '#8D6E63' },
+      { label: 'Lettuce', value: 'lettuce', color: '#A5D6A7' }
+    ],
+    dog: [
+      { label: 'Kibble', value: 'kibble', color: '#D4A373', correct: true },
+      { label: 'Candy', value: 'candy', color: '#CE93D8' },
+      { label: 'Ice Cream', value: 'ice cream', color: '#FFF9C4' }
+    ],
+    bird: [
+      { label: 'Seeds', value: 'seeds', color: '#C5E1A5', correct: true },
+      { label: 'Bread', value: 'bread', color: '#FFCC80' },
+      { label: 'Pasta', value: 'pasta', color: '#FFECB3' }
+    ]
+  };
+
+  function showFoodChallenge() {
+    document.getElementById('foodPrompt').textContent = petNameValue + ' is hungry! What will you give them?';
+    const container = document.getElementById('foodButtons');
+    container.innerHTML = '';
+    const options = foodOptions[selectedAnimal] || foodOptions.cat;
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.textContent = opt.label;
+      btn.setAttribute('data-food', opt.value);
+      if (opt.correct) btn.setAttribute('data-correct', 'true');
+      btn.style.cssText = 'background:' + opt.color + ';color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;';
+      btn.addEventListener('click', () => handleFoodChoice(btn));
+      container.appendChild(btn);
+    });
+    document.getElementById('foodBox').style.display = 'block';
+  }
+
+  function handleFoodChoice(btn) {
+    const isCorrect = btn.getAttribute('data-correct') === 'true';
+    const foodName = btn.getAttribute('data-food');
+    const resultEl = document.getElementById('foodResult');
+    const allBtns = document.getElementById('foodButtons').querySelectorAll('button');
+    allBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+    btn.style.opacity = '1';
+    if (isCorrect) {
+      resultEl.style.color = '#81C784';
+      resultEl.textContent = petNameValue + ' loved the ' + foodName + '! Great choice!';
+      setTimeout(() => { document.getElementById('foodBox').style.display = 'none'; }, 1000);
+    } else {
+      resultEl.style.color = '#EF9A9A';
+      resultEl.textContent = petNameValue + " didn't like the " + foodName + '. Try again!';
+      document.getElementById('foodRestartBtn').style.display = 'inline-block';
+    }
+    resultEl.style.display = 'block';
+  }
+
+  // ── Restart ──
+  function resetToCharacterSelect() {
+    document.getElementById('gameArea').style.display = 'none';
+    document.getElementById('petName').style.display = 'none';
+    document.getElementById('petName').textContent = '';
+    document.getElementById('namingBox').style.display = 'block';
+    document.getElementById('nameInput').value = '';
+    document.getElementById('drinkBox').style.display = 'none';
+    document.getElementById('drinkResult').style.display = 'none';
+    document.getElementById('restartBtn').style.display = 'none';
+    document.getElementById('foodBox').style.display = 'none';
+    document.getElementById('foodResult').style.display = 'none';
+    document.getElementById('foodRestartBtn').style.display = 'none';
+    document.querySelectorAll('.drink-btn').forEach(b => { b.disabled = false; b.style.opacity = '1'; });
+    petNameValue = '';
+    selectedAnimal = '';
+    // Re-randomize and show character select
+    showCharacterSelect();
+  }
+
+  document.getElementById('restartBtn').addEventListener('click', resetToCharacterSelect);
+  document.getElementById('foodRestartBtn').addEventListener('click', resetToCharacterSelect);
 </script>
 </body>
 </html>
