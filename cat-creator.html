@@ -112,6 +112,19 @@
   }
   .pattern-btn:hover { background: #3a3a5a; }
   .pattern-btn.active { border-color: #f8c8dc; background: #3a3a5a; }
+  #catName {
+    background: #2a2a4a;
+    border: 2px solid transparent;
+    color: #eee;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: .95rem;
+    width: 100%;
+    outline: none;
+    transition: border-color .15s;
+  }
+  #catName:focus { border-color: #f8c8dc; }
+  #catName::placeholder { color: #888; }
   .btn-export {
     margin-top: 8px;
     background: #f8c8dc;
@@ -171,6 +184,12 @@
     <div>
       <div class="section-title">Accessories</div>
       <div class="accessory-group" id="accessories"></div>
+    </div>
+
+    <!-- Name -->
+    <div>
+      <div class="section-title">Name</div>
+      <input type="text" id="catName" placeholder="Name your cat..." maxlength="20">
     </div>
 
     <button class="btn-export" id="exportBtn">Save as PNG</button>

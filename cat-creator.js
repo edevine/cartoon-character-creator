@@ -9,6 +9,7 @@ const state = {
   eyeColor2: null,
   pattern: 'none',
   patternColor: '#2C2C2C',
+  catName: '',
   accessories: { bow: false, hat: false, glasses: false, collar: false, whiskerBlush: false, scarf: false }
 };
 
@@ -130,6 +131,12 @@ buildSwatches('eyeColors', eyePalette, 'eyeColor');
 buildSwatches('patternColors', patternColorPalette, 'patternColor');
 buildPatterns();
 buildAccessories();
+
+// ── Name input ──
+document.getElementById('catName').addEventListener('input', (e) => {
+  state.catName = e.target.value;
+  draw();
+});
 
 // ── Export ──
 document.getElementById('exportBtn').addEventListener('click', () => {
@@ -384,6 +391,16 @@ function draw() {
   // ── Accessories ──
   if (state.accessories.collar) drawCollar(cx, cy);
   if (state.accessories.hat) drawHat(cx, cy);
+
+  // ── Name ──
+  if (state.catName) {
+    ctx.save();
+    ctx.font = 'bold 24px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = darken(state.bgColor, 80);
+    ctx.fillText(state.catName, cx, cy - 160);
+    ctx.restore();
+  }
 }
 
 // ── Patterns ──
