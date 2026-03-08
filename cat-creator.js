@@ -415,28 +415,28 @@ function drawPattern(cx, cy) {
     ctx.lineCap = 'round';
     // Forehead M shape
     ctx.beginPath();
-    ctx.moveTo(cx - 28, cy - 40);
-    ctx.lineTo(cx - 14, cy - 58);
-    ctx.lineTo(cx, cy - 44);
-    ctx.lineTo(cx + 14, cy - 58);
-    ctx.lineTo(cx + 28, cy - 40);
+    ctx.moveTo(cx - 22, cy - 40);
+    ctx.lineTo(cx - 11, cy - 52);
+    ctx.lineTo(cx, cy - 42);
+    ctx.lineTo(cx + 11, cy - 52);
+    ctx.lineTo(cx + 22, cy - 40);
     ctx.stroke();
-    // Shoulder stripes (below head, upper body only)
-    ctx.lineWidth = 5;
-    for (let side = -1; side <= 1; side += 2) {
-      ctx.beginPath();
-      ctx.moveTo(cx + side * 90, cy + 75);
-      ctx.bezierCurveTo(cx + side * 80, cy + 90, cx + side * 82, cy + 110, cx + side * 90, cy + 130);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx + side * 72, cy + 80);
-      ctx.bezierCurveTo(cx + side * 62, cy + 95, cx + side * 65, cy + 115, cx + side * 74, cy + 135);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx + side * 54, cy + 85);
-      ctx.bezierCurveTo(cx + side * 46, cy + 100, cx + side * 48, cy + 120, cx + side * 56, cy + 140);
-      ctx.stroke();
-    }
+    // Three stripes coming down from top of head
+    // Center stripe
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 90);
+    ctx.bezierCurveTo(cx, cy - 82, cx, cy - 70, cx, cy - 60);
+    ctx.stroke();
+    // Left stripe
+    ctx.beginPath();
+    ctx.moveTo(cx - 20, cy - 88);
+    ctx.bezierCurveTo(cx - 20, cy - 80, cx - 18, cy - 68, cx - 17, cy - 58);
+    ctx.stroke();
+    // Right stripe
+    ctx.beginPath();
+    ctx.moveTo(cx + 20, cy - 88);
+    ctx.bezierCurveTo(cx + 20, cy - 80, cx + 18, cy - 68, cx + 17, cy - 58);
+    ctx.stroke();
   }
 
   if (state.pattern === 'spots') {
