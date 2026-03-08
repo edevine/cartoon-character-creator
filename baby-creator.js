@@ -64,7 +64,7 @@ const onesiePalette = [
   { name: 'Green',      color: '#A5D6A7' },
 ];
 
-const hairStyles = ['none', 'wispy', 'curly', 'tuft'];
+const hairStyles = ['none', 'curly', 'tuft'];
 
 const accessoryList = [
   { key: 'pacifier', label: 'Pacifier' },
@@ -410,13 +410,6 @@ function drawHairBack(cx, cy) {
     ctx.stroke();
   }
 
-  if (state.hairStyle === 'wispy') {
-    // Wispy hair behind head
-    ctx.beginPath();
-    ctx.ellipse(cx, cy - 20, 100, 85, 0, -Math.PI, 0);
-    ctx.fill();
-  }
-
   if (state.hairStyle === 'tuft') {
     // No back hair for tuft
   }
@@ -454,29 +447,6 @@ function drawHairFront(cx, cy) {
       ctx.arc(c.x, c.y, c.r * 0.5, 0.5, Math.PI + 0.5);
       ctx.stroke();
     });
-  }
-
-  if (state.hairStyle === 'wispy') {
-    // Soft wispy strands across top
-    ctx.beginPath();
-    ctx.moveTo(cx - 70, cy - 40);
-    ctx.bezierCurveTo(cx - 50, cy - 85, cx - 10, cy - 95, cx + 20, cy - 85);
-    ctx.bezierCurveTo(cx + 50, cy - 78, cx + 75, cy - 60, cx + 80, cy - 35);
-    ctx.bezierCurveTo(cx + 60, cy - 65, cx + 20, cy - 75, cx, cy - 72);
-    ctx.bezierCurveTo(cx - 30, cy - 70, cx - 55, cy - 55, cx - 70, cy - 40);
-    ctx.closePath();
-    ctx.fill();
-    // Wisp detail lines
-    ctx.strokeStyle = darken(hair, 25);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(cx - 30, cy - 55);
-    ctx.bezierCurveTo(cx - 10, cy - 78, cx + 20, cy - 75, cx + 40, cy - 60);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(cx - 50, cy - 45);
-    ctx.bezierCurveTo(cx - 30, cy - 70, cx + 10, cy - 80, cx + 60, cy - 50);
-    ctx.stroke();
   }
 
   if (state.hairStyle === 'tuft') {
