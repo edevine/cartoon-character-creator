@@ -225,6 +225,15 @@
     <p id="foodResult" style="margin-top:12px;font-size:1rem;font-weight:600;display:none;"></p>
     <button id="foodRestartBtn" style="display:none;margin-top:14px;background:#EF9A9A;color:#1a1a2e;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Restart</button>
   </div>
+  <div id="hoodieBox" style="display:none;margin-top:24px;text-align:center;max-width:340px;">
+    <p id="hoodiePrompt" style="color:#FF8A65;font-size:1.05rem;margin-bottom:12px;font-weight:600;"></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button id="buyHoodieBtn" style="background:#81C784;color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Buy a New Hoodie</button>
+      <button id="punishBtn" style="background:#EF9A9A;color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Punish Your Pet</button>
+    </div>
+    <p id="hoodieResult" style="margin-top:12px;font-size:1rem;font-weight:600;display:none;"></p>
+    <button id="hoodieRestartBtn" style="display:none;margin-top:14px;background:#EF9A9A;color:#1a1a2e;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Restart</button>
+  </div>
 </div>
 
 <script>
@@ -1026,7 +1035,7 @@
     if (isCorrect) {
       resultEl.style.color = '#81C784';
       resultEl.textContent = petNameValue + ' loved the ' + foodName + '! Great choice!';
-      setTimeout(() => { document.getElementById('foodBox').style.display = 'none'; }, 1000);
+      setTimeout(() => { document.getElementById('foodBox').style.display = 'none'; showHoodieChallenge(); }, 1000);
     } else {
       resultEl.style.color = '#EF9A9A';
       resultEl.textContent = petNameValue + " didn't like the " + foodName + '. Try again!';
@@ -1034,6 +1043,34 @@
     }
     resultEl.style.display = 'block';
   }
+
+  // ── Hoodie challenge ──
+  function showHoodieChallenge() {
+    document.getElementById('hoodiePrompt').textContent = 'Uh oh! ' + petNameValue + ' destroyed your favorite hoodie!';
+    document.getElementById('hoodieBox').style.display = 'block';
+  }
+
+  document.getElementById('buyHoodieBtn').addEventListener('click', () => {
+    const btns = [document.getElementById('buyHoodieBtn'), document.getElementById('punishBtn')];
+    btns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+    document.getElementById('buyHoodieBtn').style.opacity = '1';
+    const resultEl = document.getElementById('hoodieResult');
+    resultEl.style.color = '#81C784';
+    resultEl.textContent = petNameValue + ' is happy you forgave them! Great choice!';
+    resultEl.style.display = 'block';
+    setTimeout(() => { document.getElementById('hoodieBox').style.display = 'none'; }, 1000);
+  });
+
+  document.getElementById('punishBtn').addEventListener('click', () => {
+    const btns = [document.getElementById('buyHoodieBtn'), document.getElementById('punishBtn')];
+    btns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+    document.getElementById('punishBtn').style.opacity = '1';
+    const resultEl = document.getElementById('hoodieResult');
+    resultEl.style.color = '#EF9A9A';
+    resultEl.textContent = "Oh no! " + petNameValue + " didn't like that, they ran away.";
+    resultEl.style.display = 'block';
+    document.getElementById('hoodieRestartBtn').style.display = 'inline-block';
+  });
 
   // ── Restart ──
   function resetToCharacterSelect() {
@@ -1048,6 +1085,13 @@
     document.getElementById('foodBox').style.display = 'none';
     document.getElementById('foodResult').style.display = 'none';
     document.getElementById('foodRestartBtn').style.display = 'none';
+    document.getElementById('hoodieBox').style.display = 'none';
+    document.getElementById('hoodieResult').style.display = 'none';
+    document.getElementById('hoodieRestartBtn').style.display = 'none';
+    document.getElementById('buyHoodieBtn').disabled = false;
+    document.getElementById('buyHoodieBtn').style.opacity = '1';
+    document.getElementById('punishBtn').disabled = false;
+    document.getElementById('punishBtn').style.opacity = '1';
     document.querySelectorAll('.drink-btn').forEach(b => { b.disabled = false; b.style.opacity = '1'; });
     petNameValue = '';
     selectedAnimal = '';
@@ -1057,6 +1101,7 @@
 
   document.getElementById('restartBtn').addEventListener('click', resetToCharacterSelect);
   document.getElementById('foodRestartBtn').addEventListener('click', resetToCharacterSelect);
+  document.getElementById('hoodieRestartBtn').addEventListener('click', resetToCharacterSelect);
 </script>
 </body>
 </html>
