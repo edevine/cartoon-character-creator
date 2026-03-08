@@ -36,6 +36,7 @@ const eyePalette = [
   { name: 'Violet',  color: '#AB47BC' },
   { name: 'Teal',    color: '#26A69A' },
   { name: 'Brown',   color: '#795548' },
+  { name: 'Blind',   color: '#A8C8D8', blind: true },
   { name: 'Heterochromia (Blue/Gold)', color: '#4FC3F7', color2: '#FFD54F' },
   { name: 'Heterochromia (Green/Gold)', color: '#66BB6A', color2: '#FFD54F' },
   { name: 'Heterochromia (Blue/Brown)', color: '#4FC3F7', color2: '#795548' },
@@ -305,7 +306,8 @@ function draw() {
     ctx.ellipse(ex, ey, 13, 14, tilt, 0, Math.PI * 2);
     ctx.fill();
     // Vertical slit pupil
-    ctx.fillStyle = '#1a1a1a';
+    const isBlind = irisColor === '#A8C8D8';
+    ctx.fillStyle = isBlind ? '#7A9AA8' : '#1a1a1a';
     ctx.beginPath();
     ctx.ellipse(ex, ey + 1, 3, 11, tilt, 0, Math.PI * 2);
     ctx.fill();
