@@ -45,12 +45,12 @@ const patternColorPalette = [
   { name: 'Dark',    color: '#2C2C2C', calico2: '#E8833A' },
   { name: 'Brown',   color: '#6D4C2A', calico2: '#F4A460' },
   { name: 'Ginger',  color: '#D2691E', calico2: '#2C2C2C' },
+  { name: 'Gray',    color: '#7A7A7A', calico2: '#E8833A' },
 ];
 
 const patterns = ['none', 'tabby', 'spots', 'calico'];
 
 const accessoryList = [
-  { key: 'bow',          label: 'Hair Bow' },
   { key: 'hat',          label: 'Top Hat' },
   { key: 'collar',       label: 'Bell Collar' },
   { key: 'whiskerBlush', label: 'Rosy Cheeks' },
@@ -370,7 +370,6 @@ function draw() {
 
   // ── Accessories ──
   if (state.accessories.collar) drawCollar(cx, cy);
-  if (state.accessories.bow) drawBow(cx, cy);
   if (state.accessories.hat) drawHat(cx, cy);
 }
 
