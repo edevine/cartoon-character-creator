@@ -6,6 +6,7 @@ const state = {
   furColor: '#F4A460',
   eyeColor: '#4FC3F7',
   pattern: 'none',
+  patternColor: '#2C2C2C',
   accessories: { bow: false, hat: false, glasses: false, collar: false, whiskerBlush: false, scarf: false }
 };
 
@@ -33,6 +34,12 @@ const eyePalette = [
   { name: 'Violet',  color: '#AB47BC' },
   { name: 'Teal',    color: '#26A69A' },
   { name: 'Brown',   color: '#795548' },
+];
+
+const patternColorPalette = [
+  { name: 'Dark',    color: '#2C2C2C', calico2: '#E8833A' },
+  { name: 'Brown',   color: '#6D4C2A', calico2: '#F4A460' },
+  { name: 'Ginger',  color: '#D2691E', calico2: '#2C2C2C' },
 ];
 
 const patterns = ['none', 'tabby', 'spots', 'calico'];
@@ -96,6 +103,7 @@ function buildAccessories() {
 
 buildSwatches('furColors', furPalette, 'furColor');
 buildSwatches('eyeColors', eyePalette, 'eyeColor');
+buildSwatches('patternColors', patternColorPalette, 'patternColor');
 buildPatterns();
 buildAccessories();
 
@@ -253,7 +261,7 @@ function draw() {
   ctx.restore();
 
   // ── Fur patterns ──
-  drawPattern(cx, cy, fur);
+  drawPattern(cx, cy);
 
   // ── Face ──
   // Muzzle area (lighter)
@@ -352,8 +360,8 @@ function draw() {
 }
 
 // ── Patterns ──
-function drawPattern(cx, cy, fur) {
-  const dark = darken(fur, 60);
+function drawPattern(cx, cy) {
+  const dark = state.patternColor;
   ctx.save();
   ctx.globalAlpha = 0.35;
 
@@ -404,12 +412,14 @@ function drawPattern(cx, cy, fur) {
   }
 
   if (state.pattern === 'calico') {
+    const info = patternColorPalette.find(p => p.color === dark) || patternColorPalette[0];
+    const c2 = info.calico2;
     const patches = [
-      { x: cx - 50, y: cy - 20, rx: 30, ry: 25, c: '#E8833A' },
-      { x: cx + 40, y: cy + 80, rx: 35, ry: 30, c: '#2C2C2C' },
-      { x: cx - 30, y: cy + 150, rx: 28, ry: 25, c: '#E8833A' },
-      { x: cx + 50, y: cy - 30, rx: 22, ry: 20, c: '#2C2C2C' },
-      { x: cx + 20, y: cy + 180, rx: 25, ry: 22, c: '#E8833A' },
+      { x: cx - 50, y: cy - 20, rx: 30, ry: 25, c: dark },
+      { x: cx + 40, y: cy + 80, rx: 35, ry: 30, c: c2 },
+      { x: cx - 30, y: cy + 150, rx: 28, ry: 25, c: dark },
+      { x: cx + 50, y: cy - 30, rx: 22, ry: 20, c: c2 },
+      { x: cx + 20, y: cy + 180, rx: 25, ry: 22, c: dark },
     ];
     ctx.globalAlpha = 0.45;
     patches.forEach(p => {
