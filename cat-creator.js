@@ -36,7 +36,7 @@ const eyePalette = [
   { name: 'Brown',   color: '#795548' },
 ];
 
-const patterns = ['none', 'tabby', 'spots', 'tuxedo', 'calico'];
+const patterns = ['none', 'tabby', 'spots', 'calico'];
 
 const accessoryList = [
   { key: 'bow',          label: 'Hair Bow' },
@@ -360,21 +360,30 @@ function drawPattern(cx, cy, fur) {
 
   if (state.pattern === 'tabby') {
     ctx.strokeStyle = dark;
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 4;
     ctx.lineCap = 'round';
     // Forehead M shape
     ctx.beginPath();
-    ctx.moveTo(cx - 30, cy - 40);
-    ctx.lineTo(cx - 15, cy - 60);
-    ctx.lineTo(cx, cy - 45);
-    ctx.lineTo(cx + 15, cy - 60);
-    ctx.lineTo(cx + 30, cy - 40);
+    ctx.moveTo(cx - 28, cy - 40);
+    ctx.lineTo(cx - 14, cy - 58);
+    ctx.lineTo(cx, cy - 44);
+    ctx.lineTo(cx + 14, cy - 58);
+    ctx.lineTo(cx + 28, cy - 40);
     ctx.stroke();
-    // Body stripes
-    for (let i = -2; i <= 2; i++) {
+    // Shoulder stripes (below head, upper body only)
+    ctx.lineWidth = 5;
+    for (let side = -1; side <= 1; side += 2) {
       ctx.beginPath();
-      ctx.moveTo(cx + i * 30 - 10, cy + 60);
-      ctx.bezierCurveTo(cx + i * 30 - 15, cy + 100, cx + i * 30 + 15, cy + 140, cx + i * 30, cy + 180);
+      ctx.moveTo(cx + side * 90, cy + 75);
+      ctx.bezierCurveTo(cx + side * 80, cy + 90, cx + side * 82, cy + 110, cx + side * 90, cy + 130);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 72, cy + 80);
+      ctx.bezierCurveTo(cx + side * 62, cy + 95, cx + side * 65, cy + 115, cx + side * 74, cy + 135);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 54, cy + 85);
+      ctx.bezierCurveTo(cx + side * 46, cy + 100, cx + side * 48, cy + 120, cx + side * 56, cy + 140);
       ctx.stroke();
     }
   }
@@ -393,19 +402,6 @@ function drawPattern(cx, cy, fur) {
       ctx.ellipse(x, y, r, r * 0.85, Math.random(), 0, Math.PI * 2);
       ctx.fill();
     });
-  }
-
-  if (state.pattern === 'tuxedo') {
-    ctx.globalAlpha = 0.5;
-    ctx.fillStyle = '#2C2C2C';
-    // Dark back/sides
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + 80, 100, 130, 0, Math.PI * 0.8, Math.PI * 0.2);
-    ctx.fill();
-    // Dark head top
-    ctx.beginPath();
-    ctx.ellipse(cx, cy - 15, 105, 80, 0, Math.PI, Math.PI * 2);
-    ctx.fill();
   }
 
   if (state.pattern === 'calico') {
