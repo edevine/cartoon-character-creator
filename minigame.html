@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minigame</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #b8d8f8;
+    color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── Loading Screen ── */
+  #loadingScreen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #b8d8f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.6s ease;
+  }
+  #loadingScreen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .loading-shapes {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .shape {
+    position: absolute;
+    opacity: 0;
+    animation: floatShape linear infinite;
+  }
+  @keyframes floatShape {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+  }
+  .loading-text {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #1a1a2e;
+    z-index: 1;
+    letter-spacing: 2px;
+  }
+  .loading-dots {
+    display: inline-block;
+    width: 40px;
+    text-align: left;
+  }
+  .loading-bar-wrap {
+    margin-top: 24px;
+    width: 220px;
+    height: 8px;
+    background: rgba(26, 26, 46, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .loading-bar {
+    height: 100%;
+    width: 0%;
+    background: #1a1a2e;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+
+  /* ── Game area (placeholder) ── */
+  #gameArea {
+    display: none;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #2a2a4a;
+    color: #eee;
+    border: 2px solid #b8d8f8;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background .15s;
+    z-index: 10;
+  }
+  .btn-back:hover { background: #3a3a5a; }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loadingScreen">
+  <div class="loading-shapes" id="loadingShapes"></div>
+  <div class="loading-text">Loading<span class="loading-dots" id="loadingDots"></span></div>
+  <div class="loading-bar-wrap">
+    <div class="loading-bar" id="loadingBar"></div>
+  </div>
+</div>
+
+<!-- Game Area -->
+<a href="index.html" class="btn-back">Back</a>
+<div id="gameArea">
+  <h1>Minigame</h1>
+</div>
+
+<script>
+  // ── Floating shapes on loading screen ──
+  const shapesContainer = document.getElementById('loadingShapes');
+  const shapeTypes = ['circle', 'square', 'triangle', 'diamond', 'star'];
+  const shapeColors = [
+    'rgba(26,26,46,0.08)',
+    'rgba(26,26,46,0.06)',
+    'rgba(255,255,255,0.2)',
+    'rgba(255,255,255,0.15)',
+    'rgba(100,160,220,0.12)',
+    'rgba(180,140,200,0.1)',
+    'rgba(140,200,160,0.1)',
+  ];
+
+  function createShapeSVG(type, size, color) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    svg.setAttribute('viewBox', '0 0 40 40');
+    svg.style.display = 'block';
+
+    let shape;
+    if (type === 'circle') {
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      shape.setAttribute('cx', '20');
+      shape.setAttribute('cy', '20');
+      shape.setAttribute('r', '16');
+      shape.setAttribute('fill', color);
+    } else if (type === 'square') {
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      shape.setAttribute('x', '6');
+      shape.setAttribute('y', '6');
+      shape.setAttribute('width', '28');
+      shape.setAttribute('height', '28');
+      shape.setAttribute('rx', '4');
+      shape.setAttribute('fill', color);
+    } else if (type === 'triangle') {
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      shape.setAttribute('points', '20,4 36,36 4,36');
+      shape.setAttribute('fill', color);
+    } else if (type === 'diamond') {
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      shape.setAttribute('points', '20,2 38,20 20,38 2,20');
+      shape.setAttribute('fill', color);
+    } else if (type === 'star') {
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      shape.setAttribute('points', '20,2 25,15 38,15 27,24 31,38 20,29 9,38 13,24 2,15 15,15');
+      shape.setAttribute('fill', color);
+    }
+    svg.appendChild(shape);
+    return svg;
+  }
+
+  // Spawn shapes continuously
+  function spawnShape() {
+    const el = document.createElement('div');
+    el.className = 'shape';
+    const type = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
+    const size = Math.random() * 30 + 14;
+    const color = shapeColors[Math.floor(Math.random() * shapeColors.length)];
+    const duration = Math.random() * 6 + 5;
+    const delay = Math.random() * 0.5;
+
+    el.style.left = Math.random() * 100 + '%';
+    el.style.bottom = '-40px';
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = delay + 's';
+
+    el.appendChild(createShapeSVG(type, size, color));
+    shapesContainer.appendChild(el);
+
+    setTimeout(() => el.remove(), (duration + delay) * 1000);
+  }
+
+  // Spawn initial batch
+  for (let i = 0; i < 25; i++) {
+    const el = document.createElement('div');
+    el.className = 'shape';
+    const type = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
+    const size = Math.random() * 30 + 14;
+    const color = shapeColors[Math.floor(Math.random() * shapeColors.length)];
+    const duration = Math.random() * 6 + 5;
+
+    el.style.left = Math.random() * 100 + '%';
+    el.style.bottom = Math.random() * 100 + '%';
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = '0s';
+
+    el.appendChild(createShapeSVG(type, size, color));
+    shapesContainer.appendChild(el);
+
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+
+  const spawnInterval = setInterval(() => spawnShape(), 200);
+
+  // ── Loading dots animation ──
+  const dotsEl = document.getElementById('loadingDots');
+  let dotCount = 0;
+  const dotsInterval = setInterval(() => {
+    dotCount = (dotCount + 1) % 4;
+    dotsEl.textContent = '.'.repeat(dotCount);
+  }, 400);
+
+  // ── Loading bar progress ──
+  const loadingBar = document.getElementById('loadingBar');
+  let progress = 0;
+  const barInterval = setInterval(() => {
+    progress += Math.random() * 12 + 3;
+    if (progress >= 100) progress = 100;
+    loadingBar.style.width = progress + '%';
+    if (progress >= 100) {
+      clearInterval(barInterval);
+      setTimeout(finishLoading, 400);
+    }
+  }, 250);
+
+  function finishLoading() {
+    clearInterval(dotsInterval);
+    clearInterval(spawnInterval);
+    const screen = document.getElementById('loadingScreen');
+    screen.classList.add('fade-out');
+    setTimeout(() => {
+      screen.style.display = 'none';
+      document.body.style.background = '#1a1a2e';
+      document.body.style.color = '#eee';
+      document.getElementById('gameArea').style.display = 'flex';
+    }, 600);
+  }
+</script>
+</body>
+</html>
