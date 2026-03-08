@@ -39,17 +39,13 @@ const furPalette = [
 
 const eyePalette = [
   { name: 'Brown',   color: '#795548' },
-  { name: 'Amber',   color: '#FFB300' },
   { name: 'Green',   color: '#66BB6A' },
   { name: 'Blue',    color: '#4FC3F7' },
-  { name: 'Gold',    color: '#FFD54F' },
   { name: 'Hazel',   color: '#A0784A' },
   { name: 'Dark',    color: '#3E2723' },
   { name: 'Teal',    color: '#26A69A' },
   { name: 'Blind',   color: '#A8C8D8', blind: true },
   { name: 'Heterochromia (Blue/Brown)', color: '#4FC3F7', color2: '#795548' },
-  { name: 'Heterochromia (Blue/Gold)', color: '#4FC3F7', color2: '#FFD54F' },
-  { name: 'Heterochromia (Green/Brown)', color: '#66BB6A', color2: '#795548' },
 ];
 
 const patternColorPalette = [
@@ -189,10 +185,10 @@ function draw() {
   ctx.save();
   ctx.fillStyle = fur;
   ctx.beginPath();
-  ctx.moveTo(cx + 80, cy + 90);
-  ctx.bezierCurveTo(cx + 120, cy + 40, cx + 140, cy + 10, cx + 125, cy - 20);
-  ctx.bezierCurveTo(cx + 145, cy - 15, cx + 155, cy + 20, cx + 110, cy + 70);
-  ctx.bezierCurveTo(cx + 105, cy + 80, cx + 95, cy + 95, cx + 80, cy + 90);
+  ctx.moveTo(cx + 75, cy + 110);
+  ctx.bezierCurveTo(cx + 115, cy + 60, cx + 135, cy + 25, cx + 120, cy - 5);
+  ctx.bezierCurveTo(cx + 150, cy + 0, cx + 165, cy + 35, cx + 120, cy + 90);
+  ctx.bezierCurveTo(cx + 110, cy + 100, cx + 95, cy + 115, cx + 75, cy + 110);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = darken(fur, 50);
