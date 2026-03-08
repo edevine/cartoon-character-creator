@@ -235,33 +235,6 @@ function draw() {
     ctx.restore();
   }
 
-  // ── Ears (floppy, drawn before head so bases are hidden) ──
-  for (let side = -1; side <= 1; side += 2) {
-    ctx.save();
-    ctx.fillStyle = fur;
-    ctx.beginPath();
-    // Floppy ear: starts at top of head, goes out and droops down
-    ctx.moveTo(cx + side * 50, cy - 80);
-    ctx.bezierCurveTo(cx + side * 100, cy - 100, cx + side * 130, cy - 60, cx + side * 120, cy - 10);
-    ctx.bezierCurveTo(cx + side * 115, cy + 10, cx + side * 100, cy + 20, cx + side * 90, cy + 10);
-    ctx.bezierCurveTo(cx + side * 80, cy - 5, cx + side * 85, cy - 50, cx + side * 50, cy - 80);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = darken(fur, 50);
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    // Inner ear
-    ctx.fillStyle = lighten(fur, 60);
-    ctx.beginPath();
-    ctx.moveTo(cx + side * 60, cy - 70);
-    ctx.bezierCurveTo(cx + side * 95, cy - 85, cx + side * 118, cy - 50, cx + side * 110, cy - 10);
-    ctx.bezierCurveTo(cx + side * 105, cy + 5, cx + side * 95, cy + 10, cx + side * 90, cy + 5);
-    ctx.bezierCurveTo(cx + side * 82, cy - 5, cx + side * 82, cy - 40, cx + side * 60, cy - 70);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
   // ── Patches body patch (drawn before head so it appears behind) ──
   if (state.pattern === 'patches') {
     ctx.save();
@@ -289,6 +262,41 @@ function draw() {
 
   // ── Fur patterns ──
   drawPattern(cx, cy);
+
+  // ── Ears (floppy, drawn in front of head) ──
+  for (let side = -1; side <= 1; side += 2) {
+    ctx.save();
+    ctx.fillStyle = fur;
+    ctx.beginPath();
+    // Folded floppy ear: rounded triangle that folds down
+    ctx.moveTo(cx + side * 70, cy - 78);
+    ctx.bezierCurveTo(cx + side * 105, cy - 95, cx + side * 140, cy - 70, cx + side * 130, cy - 25);
+    ctx.bezierCurveTo(cx + side * 125, cy - 5, cx + side * 110, cy + 15, cx + side * 90, cy + 25);
+    ctx.bezierCurveTo(cx + side * 80, cy + 15, cx + side * 75, cy - 10, cx + side * 80, cy - 40);
+    ctx.bezierCurveTo(cx + side * 75, cy - 60, cx + side * 65, cy - 70, cx + side * 70, cy - 78);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = darken(fur, 50);
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Fold line across ear
+    ctx.strokeStyle = darken(fur, 30);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + side * 75, cy - 45);
+    ctx.bezierCurveTo(cx + side * 95, cy - 55, cx + side * 115, cy - 50, cx + side * 127, cy - 30);
+    ctx.stroke();
+    // Inner ear (below fold)
+    ctx.fillStyle = lighten(fur, 60);
+    ctx.beginPath();
+    ctx.moveTo(cx + side * 80, cy - 40);
+    ctx.bezierCurveTo(cx + side * 90, cy - 48, cx + side * 115, cy - 45, cx + side * 125, cy - 20);
+    ctx.bezierCurveTo(cx + side * 120, cy, cx + side * 105, cy + 10, cx + side * 93, cy + 18);
+    ctx.bezierCurveTo(cx + side * 83, cy + 10, cx + side * 77, cy - 10, cx + side * 80, cy - 40);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 
   // ── Face ──
   // Muzzle/snout area (lighter, bigger than cat)
