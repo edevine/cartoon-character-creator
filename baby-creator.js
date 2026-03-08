@@ -602,15 +602,15 @@ function drawBow(cx, cy) {
 
 function drawBib(cx, cy) {
   ctx.save();
-  const by = cy + 55;
+  const by = cy + 50;
   // Bib shape
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.moveTo(cx - 55, by - 12);
-  ctx.bezierCurveTo(cx - 62, by + 15, cx - 48, by + 70, cx, by + 78);
-  ctx.bezierCurveTo(cx + 48, by + 70, cx + 62, by + 15, cx + 55, by - 12);
-  ctx.bezierCurveTo(cx + 40, by - 6, cx + 18, by - 10, cx, by - 10);
-  ctx.bezierCurveTo(cx - 18, by - 10, cx - 40, by - 6, cx - 55, by - 12);
+  ctx.moveTo(cx - 65, by - 12);
+  ctx.bezierCurveTo(cx - 72, by + 20, cx - 55, by + 90, cx, by + 100);
+  ctx.bezierCurveTo(cx + 55, by + 90, cx + 72, by + 20, cx + 65, by - 12);
+  ctx.bezierCurveTo(cx + 48, by - 5, cx + 20, by - 10, cx, by - 10);
+  ctx.bezierCurveTo(cx - 20, by - 10, cx - 48, by - 5, cx - 65, by - 12);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#E0E0E0';
@@ -620,18 +620,18 @@ function drawBib(cx, cy) {
   ctx.strokeStyle = '#F8BBD0';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(cx - 48, by + 5);
-  ctx.bezierCurveTo(cx - 52, by + 22, cx - 42, by + 58, cx, by + 68);
-  ctx.bezierCurveTo(cx + 42, by + 58, cx + 52, by + 22, cx + 48, by + 5);
+  ctx.moveTo(cx - 56, by + 8);
+  ctx.bezierCurveTo(cx - 60, by + 30, cx - 48, by + 78, cx, by + 88);
+  ctx.bezierCurveTo(cx + 48, by + 78, cx + 60, by + 30, cx + 56, by + 8);
   ctx.stroke();
   // Little star on bib
   ctx.fillStyle = '#F8BBD0';
   ctx.beginPath();
   ctx.save();
-  ctx.translate(cx, by + 32);
+  ctx.translate(cx, by + 45);
   for (let i = 0; i < 5; i++) {
-    ctx.lineTo(Math.cos((i * 4 * Math.PI / 5) - Math.PI / 2) * 10,
-               Math.sin((i * 4 * Math.PI / 5) - Math.PI / 2) * 10);
+    ctx.lineTo(Math.cos((i * 4 * Math.PI / 5) - Math.PI / 2) * 12,
+               Math.sin((i * 4 * Math.PI / 5) - Math.PI / 2) * 12);
   }
   ctx.closePath();
   ctx.fill();
@@ -641,14 +641,14 @@ function drawBib(cx, cy) {
 
 function drawRattle(cx, cy) {
   ctx.save();
-  const rx = cx + 115, ry = cy + 105;
+  const rx = cx + 115, ry = cy + 90;
   // Handle
   ctx.strokeStyle = '#FFD54F';
   ctx.lineWidth = 6;
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(rx, ry);
-  ctx.lineTo(rx + 10, ry + 35);
+  ctx.lineTo(rx - 10, ry + 35);
   ctx.stroke();
   // Rattle head
   ctx.fillStyle = '#F06292';
@@ -676,6 +676,52 @@ function drawRattle(cx, cy) {
   ctx.fill();
   ctx.restore();
 }
+
+// ── Save / Load Code ──
+function generateSaveCode() {
+  return btoa(JSON.stringify(state));
+}
+
+function loadSaveCode(code) {
+  try {
+    const loaded = JSON.parse(atob(code));
+    Object.assign(state, loaded);
+    refreshUI();
+    draw();
+  } catch (e) {
+    alert('Invalid save code.');
+  }
+}
+
+function refreshUI() {
+  ['bgColors', 'skinColors', 'hairColors', 'eyeColors', 'onesieColors'].forEach(id => {
+    document.getElementById(id).innerHTML = '';
+  });
+  buildSwatches('bgColors', bgPalette, 'bgColor');
+  buildSwatches('skinColors', skinPalette, 'skinColor');
+  buildSwatches('hairColors', hairPalette, 'hairColor');
+  buildSwatches('eyeColors', eyePalette, 'eyeColor');
+  buildSwatches('onesieColors', onesiePalette, 'onesieColor');
+  document.getElementById('hairStyles').innerHTML = '';
+  buildHairStyles();
+  document.getElementById('accessories').innerHTML = '';
+  buildAccessories();
+  document.getElementById('babyName').value = state.babyName;
+}
+
+document.getElementById('copyCodeBtn').addEventListener('click', () => {
+  const code = generateSaveCode();
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = document.getElementById('copyCodeBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy Save Code', 1500);
+  });
+});
+
+document.getElementById('loadCodeBtn').addEventListener('click', () => {
+  const code = document.getElementById('loadCodeInput').value.trim();
+  if (code) loadSaveCode(code);
+});
 
 // Initial draw
 draw();

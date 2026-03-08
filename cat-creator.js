@@ -710,5 +710,54 @@ function drawScarf(cx, cy) {
   ctx.restore();
 }
 
+// ── Save / Load Code ──
+function generateSaveCode() {
+  return btoa(JSON.stringify(state));
+}
+
+function loadSaveCode(code) {
+  try {
+    const loaded = JSON.parse(atob(code));
+    Object.assign(state, loaded);
+    refreshUI();
+    draw();
+  } catch (e) {
+    alert('Invalid save code.');
+  }
+}
+
+function refreshUI() {
+  // Rebuild swatches
+  ['bgColors', 'furColors', 'eyeColors', 'patternColors'].forEach(id => {
+    document.getElementById(id).innerHTML = '';
+  });
+  buildSwatches('bgColors', bgPalette, 'bgColor');
+  buildSwatches('furColors', furPalette, 'furColor');
+  buildSwatches('eyeColors', eyePalette, 'eyeColor');
+  buildSwatches('patternColors', patternColorPalette, 'patternColor');
+  // Rebuild patterns
+  document.getElementById('furPatterns').innerHTML = '';
+  buildPatterns();
+  // Rebuild accessories
+  document.getElementById('accessories').innerHTML = '';
+  buildAccessories();
+  // Update name input
+  document.getElementById('catName').value = state.catName;
+}
+
+document.getElementById('copyCodeBtn').addEventListener('click', () => {
+  const code = generateSaveCode();
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = document.getElementById('copyCodeBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy Save Code', 1500);
+  });
+});
+
+document.getElementById('loadCodeBtn').addEventListener('click', () => {
+  const code = document.getElementById('loadCodeInput').value.trim();
+  if (code) loadSaveCode(code);
+});
+
 // Initial draw
 draw();
