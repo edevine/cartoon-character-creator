@@ -266,6 +266,29 @@ function draw() {
     ctx.strokeStyle = darken(fur, 50);
     ctx.lineWidth = 3;
     ctx.stroke();
+    // Ear stripes (behind inner ear)
+    if (state.pattern === 'tabby') {
+      const dark = state.patternColor;
+      ctx.save();
+      ctx.globalAlpha = 0.35;
+      ctx.strokeStyle = dark;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      // Horizontal stripes across the ear
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 45, cy - 88);
+      ctx.lineTo(cx + side * 103, cy - 40);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 50, cy - 105);
+      ctx.lineTo(cx + side * 98, cy - 60);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 58, cy - 120);
+      ctx.lineTo(cx + side * 93, cy - 82);
+      ctx.stroke();
+      ctx.restore();
+    }
     // Inner ear
     ctx.fillStyle = '#F8A0B0';
     ctx.beginPath();
