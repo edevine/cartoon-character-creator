@@ -386,23 +386,40 @@ function draw() {
   ctx.fill();
   ctx.restore();
 
-  // Mouth
-  ctx.save();
-  ctx.strokeStyle = '#555';
-  ctx.lineWidth = 2;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(cx, cy + 34);
-  ctx.quadraticCurveTo(cx - 8, cy + 44, cx - 20, cy + 42);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(cx, cy + 34);
-  ctx.quadraticCurveTo(cx + 8, cy + 44, cx + 20, cy + 42);
-  ctx.stroke();
-  ctx.restore();
-
-  // ── Tongue (drawn after mouth) ──
-  if (state.accessories.tongue) drawTongue(cx, cy);
+  // Mouth and Tongue
+  if (state.accessories.tongue) {
+    // Open mouth shape
+    ctx.save();
+    ctx.fillStyle = '#3a1a1a';
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy + 34);
+    ctx.quadraticCurveTo(cx, cy + 38, cx + 18, cy + 34);
+    ctx.quadraticCurveTo(cx + 12, cy + 50, cx, cy + 52);
+    ctx.quadraticCurveTo(cx - 12, cy + 50, cx - 18, cy + 34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+    // Tongue coming out of mouth
+    drawTongue(cx, cy);
+  } else {
+    // Closed mouth
+    ctx.save();
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + 34);
+    ctx.quadraticCurveTo(cx - 8, cy + 44, cx - 20, cy + 42);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + 34);
+    ctx.quadraticCurveTo(cx + 8, cy + 44, cx + 20, cy + 42);
+    ctx.stroke();
+    ctx.restore();
+  }
 
   // ── Accessories ──
   if (state.accessories.collar) drawCollar(cx, cy);
@@ -536,9 +553,10 @@ function drawTongue(cx, cy) {
   ctx.save();
   ctx.fillStyle = '#F06292';
   ctx.beginPath();
-  ctx.moveTo(cx - 8, cy + 40);
-  ctx.bezierCurveTo(cx - 10, cy + 50, cx - 8, cy + 62, cx, cy + 65);
-  ctx.bezierCurveTo(cx + 8, cy + 62, cx + 10, cy + 50, cx + 8, cy + 40);
+  // Start from inside the mouth opening
+  ctx.moveTo(cx - 7, cy + 46);
+  ctx.bezierCurveTo(cx - 9, cy + 56, cx - 7, cy + 68, cx, cy + 72);
+  ctx.bezierCurveTo(cx + 7, cy + 68, cx + 9, cy + 56, cx + 7, cy + 46);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#E91E63';
@@ -546,8 +564,8 @@ function drawTongue(cx, cy) {
   ctx.stroke();
   // Tongue line
   ctx.beginPath();
-  ctx.moveTo(cx, cy + 42);
-  ctx.lineTo(cx, cy + 60);
+  ctx.moveTo(cx, cy + 48);
+  ctx.lineTo(cx, cy + 67);
   ctx.stroke();
   ctx.restore();
 }
