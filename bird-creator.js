@@ -11,7 +11,7 @@ const state = {
   pattern: 'none',
   patternColor: '#2C2C2C',
   birdName: '',
-  accessories: { hat: false, bowtie: false, scarf: false, crest: false }
+  accessories: { hat: false, bowtie: false, crest: false }
 };
 
 // ── Palette data ──
@@ -47,7 +47,6 @@ const eyePalette = [
   { name: 'Green',   color: '#2E7D32' },
   { name: 'Yellow',  color: '#F9A825' },
   { name: 'Blind',   color: '#A8C8D8', blind: true },
-  { name: 'Heterochromia (Blue/Brown)', color: '#1565C0', color2: '#795548' },
 ];
 
 const beakPalette = [
@@ -67,12 +66,11 @@ const patternColorPalette = [
   { name: 'Cream',   color: '#C4A46A' },
 ];
 
-const patterns = ['none', 'speckled', 'striped'];
+const patterns = ['none', 'speckled'];
 
 const accessoryList = [
   { key: 'hat',    label: 'Top Hat' },
   { key: 'bowtie', label: 'Bow Tie' },
-  { key: 'scarf',  label: 'Scarf' },
   { key: 'crest',  label: 'Head Crest' },
 ];
 
@@ -220,9 +218,6 @@ function draw() {
 
   // ── Legs and feet ──
   drawLegs(cx, cy);
-
-  // ── Scarf (drawn before head) ──
-  if (state.accessories.scarf) drawScarf(cx, cy);
 
   // ── Head ──
   ctx.save();
@@ -468,25 +463,6 @@ function drawPattern(cx, cy) {
     });
   }
 
-  if (state.pattern === 'striped') {
-    ctx.strokeStyle = dark;
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    // Head stripes
-    for (let i = -1; i <= 1; i++) {
-      ctx.beginPath();
-      ctx.moveTo(cx + i * 20, cy - 50);
-      ctx.lineTo(cx + i * 22, cy - 25);
-      ctx.stroke();
-    }
-    // Body stripes
-    for (let i = -2; i <= 2; i++) {
-      ctx.beginPath();
-      ctx.moveTo(cx + i * 20, cy + 50);
-      ctx.bezierCurveTo(cx + i * 22, cy + 80, cx + i * 18, cy + 120, cx + i * 20, cy + 160);
-      ctx.stroke();
-    }
-  }
 
   ctx.restore();
 }
@@ -558,38 +534,6 @@ function drawBowtie(cx, cy) {
   ctx.restore();
 }
 
-function drawScarf(cx, cy) {
-  ctx.save();
-  const sy = cy + 55;
-  // Main scarf wrap
-  ctx.fillStyle = '#1E88E5';
-  ctx.beginPath();
-  ctx.ellipse(cx, sy, 60, 16, 0, 0, Math.PI);
-  ctx.fill();
-  ctx.strokeStyle = '#1565C0';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  // Hanging end
-  ctx.fillStyle = '#1E88E5';
-  ctx.beginPath();
-  ctx.moveTo(cx + 15, sy + 14);
-  ctx.lineTo(cx + 25, sy + 50);
-  ctx.lineTo(cx + 10, sy + 48);
-  ctx.lineTo(cx, sy + 14);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  // Stripe on hanging end
-  ctx.fillStyle = 'rgba(255,255,255,0.2)';
-  ctx.beginPath();
-  ctx.moveTo(cx + 5, sy + 16);
-  ctx.lineTo(cx + 14, sy + 48);
-  ctx.lineTo(cx + 18, sy + 49);
-  ctx.lineTo(cx + 10, sy + 16);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
 
 function drawCrest(cx, cy, feather) {
   ctx.save();
