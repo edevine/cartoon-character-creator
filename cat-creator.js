@@ -271,9 +271,7 @@ function draw() {
     // Almond eye shape (white)
     ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.moveTo(ex - side * 26, ey + 4);
-    ctx.bezierCurveTo(ex - side * 14, ey - 22, ex + side * 14, ey - 22, ex + side * 26, ey - 2);
-    ctx.bezierCurveTo(ex + side * 14, ey + 16, ex - side * 14, ey + 18, ex - side * 26, ey + 4);
+    ctx.ellipse(ex, ey, 22, 20, tilt, 0, Math.PI * 2);
     ctx.closePath();
     ctx.fill();
     ctx.strokeStyle = darken(fur, 60);
@@ -282,12 +280,12 @@ function draw() {
     // Iris
     ctx.fillStyle = eye;
     ctx.beginPath();
-    ctx.ellipse(ex, ey, 16, 17, tilt, 0, Math.PI * 2);
+    ctx.ellipse(ex, ey, 13, 14, tilt, 0, Math.PI * 2);
     ctx.fill();
     // Vertical slit pupil
     ctx.fillStyle = '#1a1a1a';
     ctx.beginPath();
-    ctx.ellipse(ex, ey + 1, 4, 14, tilt, 0, Math.PI * 2);
+    ctx.ellipse(ex, ey + 1, 3, 11, tilt, 0, Math.PI * 2);
     ctx.fill();
     // Highlight
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
@@ -332,7 +330,7 @@ function draw() {
 
   // Whiskers
   ctx.save();
-  ctx.strokeStyle = darken(fur, 70);
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)';
   ctx.lineWidth = 1.8;
   ctx.lineCap = 'round';
   for (let side = -1; side <= 1; side += 2) {
