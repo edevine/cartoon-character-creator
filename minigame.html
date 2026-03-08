@@ -15,7 +15,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow-x: hidden;
     position: relative;
   }
 
@@ -233,6 +233,15 @@
     </div>
     <p id="hoodieResult" style="margin-top:12px;font-size:1rem;font-weight:600;display:none;"></p>
     <button id="hoodieRestartBtn" style="display:none;margin-top:14px;background:#EF9A9A;color:#1a1a2e;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Restart</button>
+  </div>
+</div>
+
+<!-- Congrats Screen -->
+<div id="congratsScreen" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#1a1a2e;flex-direction:column;align-items:center;justify-content:center;z-index:90;">
+  <p id="congratsText" style="color:#81C784;font-size:1.6rem;font-weight:bold;text-align:center;max-width:400px;margin-bottom:32px;letter-spacing:1px;line-height:1.5;"></p>
+  <div style="display:flex;gap:16px;">
+    <button id="congratsRestartBtn" style="background:#b8d8f8;color:#1a1a2e;border:none;padding:12px 28px;border-radius:8px;cursor:pointer;font-weight:600;font-size:1rem;transition:background .15s;">Restart</button>
+    <a href="index.html" style="text-decoration:none;"><button style="background:#f8c8dc;color:#1a1a2e;border:none;padding:12px 28px;border-radius:8px;cursor:pointer;font-weight:600;font-size:1rem;transition:background .15s;">Home Page</button></a>
   </div>
 </div>
 
@@ -1048,6 +1057,7 @@
   function showHoodieChallenge() {
     document.getElementById('hoodiePrompt').textContent = 'Uh oh! ' + petNameValue + ' destroyed your favorite hoodie!';
     document.getElementById('hoodieBox').style.display = 'block';
+    document.getElementById('hoodieBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   document.getElementById('buyHoodieBtn').addEventListener('click', () => {
@@ -1058,7 +1068,7 @@
     resultEl.style.color = '#81C784';
     resultEl.textContent = petNameValue + ' is happy you forgave them! Great choice!';
     resultEl.style.display = 'block';
-    setTimeout(() => { document.getElementById('hoodieBox').style.display = 'none'; }, 1000);
+    setTimeout(() => { showCongrats(); }, 1000);
   });
 
   document.getElementById('punishBtn').addEventListener('click', () => {
@@ -1070,6 +1080,18 @@
     resultEl.textContent = "Oh no! " + petNameValue + " didn't like that, they ran away.";
     resultEl.style.display = 'block';
     document.getElementById('hoodieRestartBtn').style.display = 'inline-block';
+  });
+
+  // ── Congrats ──
+  function showCongrats() {
+    document.getElementById('gameArea').style.display = 'none';
+    document.getElementById('congratsText').textContent = 'You completed the minigame! ' + petNameValue + " is so happy that you're their owner!";
+    document.getElementById('congratsScreen').style.display = 'flex';
+  }
+
+  document.getElementById('congratsRestartBtn').addEventListener('click', () => {
+    document.getElementById('congratsScreen').style.display = 'none';
+    resetToCharacterSelect();
   });
 
   // ── Restart ──
