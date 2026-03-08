@@ -34,7 +34,7 @@ const furPalette = [
   { name: 'Cream',    color: '#FAEBD7' },
   { name: 'Rust',     color: '#B7553A' },
   { name: 'Apricot',  color: '#E8A860' },
-  { name: 'Blue',     color: '#7BA7C9' },
+  { name: 'Blue',     color: '#8A9BAA' },
 ];
 
 const eyePalette = [

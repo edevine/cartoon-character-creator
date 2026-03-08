@@ -33,7 +33,6 @@ const furPalette = [
   { name: 'White',    color: '#F5F5F0' },
   { name: 'Cream',    color: '#FAEBD7' },
   { name: 'Siamese',  color: '#C4A882' },
-  { name: 'Lilac',    color: '#C8A2C8' },
   { name: 'Blue',     color: '#7BA7C9' },
 ];
 
