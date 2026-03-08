@@ -209,6 +209,15 @@
       <button id="nameBtn" style="background:#f8c8dc;color:#1a1a2e;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Done</button>
     </div>
   </div>
+  <div id="drinkBox" style="display:none;margin-top:24px;text-align:center;max-width:340px;">
+    <p id="drinkPrompt" style="color:#eee;font-size:1.05rem;margin-bottom:12px;"></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="drink-btn" data-drink="oj" style="background:#FFB74D;color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Orange Juice</button>
+      <button class="drink-btn" data-drink="lemonade" style="background:#FFF176;color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Lemonade</button>
+      <button class="drink-btn" data-drink="water" style="background:#81D4FA;color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s;">Water</button>
+    </div>
+    <p id="drinkResult" style="margin-top:12px;font-size:1rem;font-weight:600;display:none;"></p>
+  </div>
 </div>
 
 <script>
@@ -921,18 +930,44 @@
   document.getElementById('pickBird').addEventListener('click', () => selectCharacter('birdPreview'));
 
   // ── Naming ──
+  let petNameValue = '';
+
   function submitName() {
     const name = document.getElementById('nameInput').value.trim();
     if (!name) return;
+    petNameValue = name;
     document.getElementById('namingBox').style.display = 'none';
     const petNameEl = document.getElementById('petName');
     petNameEl.textContent = name;
     petNameEl.style.display = 'block';
+    // Show drink choice
+    document.getElementById('drinkPrompt').textContent = name + ' is thirsty! What will you give them?';
+    document.getElementById('drinkBox').style.display = 'block';
   }
 
   document.getElementById('nameBtn').addEventListener('click', submitName);
   document.getElementById('nameInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') submitName();
+  });
+
+  // ── Drink choice ──
+  document.querySelectorAll('.drink-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const drink = btn.getAttribute('data-drink');
+      const resultEl = document.getElementById('drinkResult');
+      const buttons = document.querySelectorAll('.drink-btn');
+      buttons.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+      btn.style.opacity = '1';
+      if (drink === 'water') {
+        resultEl.style.color = '#81C784';
+        resultEl.textContent = petNameValue + ' loved the water! Great choice!';
+      } else {
+        resultEl.style.color = '#EF9A9A';
+        const drinkName = drink === 'oj' ? 'orange juice' : 'lemonade';
+        resultEl.textContent = petNameValue + " didn't like the " + drinkName + '. Animals prefer water!';
+      }
+      resultEl.style.display = 'block';
+    });
   });
 </script>
 </body>
