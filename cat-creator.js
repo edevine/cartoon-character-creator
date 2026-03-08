@@ -240,6 +240,9 @@ function draw() {
     ctx.restore();
   }
 
+  // ── Scarf (drawn before head so it appears behind) ──
+  if (state.accessories.scarf) drawScarf(cx, cy);
+
   // ── Head ──
   ctx.save();
   ctx.fillStyle = fur;
@@ -346,7 +349,6 @@ function draw() {
   // ── Accessories ──
   if (state.accessories.whiskerBlush) drawBlush(cx, cy);
   if (state.accessories.collar) drawCollar(cx, cy);
-  if (state.accessories.scarf) drawScarf(cx, cy);
   if (state.accessories.bow) drawBow(cx, cy);
   if (state.accessories.hat) drawHat(cx, cy);
   if (state.accessories.glasses) drawGlasses(cx, cy);
