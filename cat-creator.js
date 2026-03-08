@@ -3,6 +3,7 @@ const ctx = canvas.getContext('2d');
 
 // ── State ──
 const state = {
+  bgColor: '#e8f4f8',
   furColor: '#F4A460',
   eyeColor: '#4FC3F7',
   eyeColor2: null,
@@ -12,6 +13,14 @@ const state = {
 };
 
 // ── Palette data ──
+const bgPalette = [
+  { name: 'Sky',      color: '#e8f4f8' },
+  { name: 'Lavender', color: '#e8e0f0' },
+  { name: 'Peach',    color: '#f5e6da' },
+  { name: 'Mint',     color: '#ddf0e6' },
+  { name: 'Blush',    color: '#f5dde0' },
+];
+
 const furPalette = [
   { name: 'Sandy',    color: '#F4A460' },
   { name: 'Orange',   color: '#E8833A' },
@@ -47,6 +56,7 @@ const patternColorPalette = [
   { name: 'Brown',   color: '#6D4C2A', calico2: '#F4A460' },
   { name: 'Ginger',  color: '#D2691E', calico2: '#2C2C2C' },
   { name: 'Gray',    color: '#7A7A7A', calico2: '#E8833A' },
+  { name: 'Cream',   color: '#C4A46A', calico2: '#6D4C2A' },
 ];
 
 const patterns = ['none', 'tabby', 'spots', 'calico'];
@@ -114,6 +124,7 @@ function buildAccessories() {
   });
 }
 
+buildSwatches('bgColors', bgPalette, 'bgColor');
 buildSwatches('furColors', furPalette, 'furColor');
 buildSwatches('eyeColors', eyePalette, 'eyeColor');
 buildSwatches('patternColors', patternColorPalette, 'patternColor');
@@ -155,8 +166,8 @@ function draw() {
 
   // Background gradient
   const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-  bgGrad.addColorStop(0, '#e8f4f8');
-  bgGrad.addColorStop(1, '#d0e8f0');
+  bgGrad.addColorStop(0, state.bgColor);
+  bgGrad.addColorStop(1, darken(state.bgColor, 15));
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
