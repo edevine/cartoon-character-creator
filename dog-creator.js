@@ -39,8 +39,8 @@ const furPalette = [
 
 const eyePalette = [
   { name: 'Brown',   color: '#795548' },
-  { name: 'Green',   color: '#66BB6A' },
-  { name: 'Blue',    color: '#4FC3F7' },
+  { name: 'Green',   color: '#326634' },
+  { name: 'Blue',    color: '#2196F3' },
   { name: 'Hazel',   color: '#A0784A' },
   { name: 'Dark',    color: '#3E2723' },
   { name: 'Teal',    color: '#26A69A' },
@@ -262,6 +262,17 @@ function draw() {
     ctx.restore();
   }
 
+  // ── Patches body patch (drawn before head so it appears behind) ──
+  if (state.pattern === 'patches') {
+    ctx.save();
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = state.patternColor;
+    ctx.beginPath();
+    ctx.ellipse(cx + 40, cy + 80, 38, 32, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   // ── Bandana (drawn before head so it appears behind) ──
   if (state.accessories.bandana) drawBandana(cx, cy);
 
@@ -337,27 +348,33 @@ function draw() {
   }
   ctx.restore();
 
-  // Nose (big round dog nose)
+  // Nose (triangular dog nose)
   ctx.save();
   ctx.fillStyle = '#2C2C2C';
   ctx.beginPath();
-  ctx.ellipse(cx, cy + 22, 16, 12, 0, 0, Math.PI * 2);
+  // Triangular shape: wide at top, pointed at bottom
+  ctx.moveTo(cx, cy + 30);
+  ctx.bezierCurveTo(cx - 8, cy + 28, cx - 16, cy + 22, cx - 14, cy + 16);
+  ctx.bezierCurveTo(cx - 12, cy + 12, cx - 4, cy + 10, cx, cy + 12);
+  ctx.bezierCurveTo(cx + 4, cy + 10, cx + 12, cy + 12, cx + 14, cy + 16);
+  ctx.bezierCurveTo(cx + 16, cy + 22, cx + 8, cy + 28, cx, cy + 30);
+  ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#1a1a1a';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   // Nose highlight
-  ctx.fillStyle = 'rgba(255,255,255,0.25)';
+  ctx.fillStyle = 'rgba(255,255,255,0.2)';
   ctx.beginPath();
-  ctx.ellipse(cx - 4, cy + 18, 5, 4, -0.3, 0, Math.PI * 2);
+  ctx.ellipse(cx - 3, cy + 15, 4, 3, -0.3, 0, Math.PI * 2);
   ctx.fill();
   // Nostrils
   ctx.fillStyle = '#1a1a1a';
   ctx.beginPath();
-  ctx.ellipse(cx - 6, cy + 24, 3, 2.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx - 7, cy + 20, 3.5, 3, -0.2, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(cx + 6, cy + 24, 3, 2.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx + 7, cy + 20, 3.5, 3, 0.2, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
@@ -417,18 +434,15 @@ function drawPattern(cx, cy) {
   }
 
   if (state.pattern === 'patches') {
-    const info = patternColorPalette.find(p => p.color === dark) || patternColorPalette[0];
-    const c2 = info.calico2;
+    ctx.fillStyle = dark;
     const patches = [
-      { x: cx - 50, y: cy - 20, rx: 35, ry: 28, c: dark },
-      { x: cx + 40, y: cy + 80, rx: 38, ry: 32, c: c2 },
-      { x: cx - 30, y: cy + 150, rx: 30, ry: 28, c: dark },
-      { x: cx + 50, y: cy - 30, rx: 25, ry: 22, c: c2 },
-      { x: cx + 20, y: cy + 180, rx: 28, ry: 24, c: dark },
+      { x: cx - 50, y: cy - 20, rx: 35, ry: 28 },
+      { x: cx - 30, y: cy + 150, rx: 30, ry: 28 },
+      { x: cx + 50, y: cy - 30, rx: 25, ry: 22 },
+      { x: cx + 20, y: cy + 180, rx: 28, ry: 24 },
     ];
     ctx.globalAlpha = 0.45;
     patches.forEach(p => {
-      ctx.fillStyle = p.c;
       ctx.beginPath();
       ctx.ellipse(p.x, p.y, p.rx, p.ry, 0.3, 0, Math.PI * 2);
       ctx.fill();
