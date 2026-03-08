@@ -22,7 +22,6 @@ const furPalette = [
   { name: 'Siamese',  color: '#C4A882' },
   { name: 'Lilac',    color: '#C8A2C8' },
   { name: 'Blue',     color: '#7BA7C9' },
-  { name: 'Pink',     color: '#F5A0B8' },
 ];
 
 const eyePalette = [
@@ -41,7 +40,6 @@ const patterns = ['none', 'tabby', 'spots', 'calico'];
 const accessoryList = [
   { key: 'bow',          label: 'Hair Bow' },
   { key: 'hat',          label: 'Top Hat' },
-  { key: 'glasses',      label: 'Round Glasses' },
   { key: 'collar',       label: 'Bell Collar' },
   { key: 'whiskerBlush', label: 'Rosy Cheeks' },
   { key: 'scarf',        label: 'Scarf' },
@@ -195,7 +193,7 @@ function draw() {
     ctx.save();
     ctx.fillStyle = fur;
     ctx.beginPath();
-    ctx.ellipse(cx + side * 55, cy + 240, 28, 18, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + side * 55, cy + 240, 34, 22, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = darken(fur, 50);
     ctx.lineWidth = 2.5;
@@ -204,7 +202,7 @@ function draw() {
     ctx.fillStyle = lighten(fur, 40);
     for (let t = -1; t <= 1; t++) {
       ctx.beginPath();
-      ctx.ellipse(cx + side * 55 + t * 10, cy + 242, 5, 4, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + side * 55 + t * 12, cy + 243, 6, 5, 0, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -351,7 +349,6 @@ function draw() {
   if (state.accessories.collar) drawCollar(cx, cy);
   if (state.accessories.bow) drawBow(cx, cy);
   if (state.accessories.hat) drawHat(cx, cy);
-  if (state.accessories.glasses) drawGlasses(cx, cy);
 }
 
 // ── Patterns ──
