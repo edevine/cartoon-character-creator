@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Character Creator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    margin: 24px 0 8px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    color: #f8c8dc;
+  }
+  .app {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+    padding: 24px;
+    max-width: 1100px;
+    width: 100%;
+  }
+  .canvas-wrap {
+    background: #16213e;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+  }
+  canvas {
+    border-radius: 12px;
+    display: block;
+    background: #e8f4f8;
+  }
+  .controls {
+    background: #16213e;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    min-width: 280px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .section-title {
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #f8c8dc;
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 6px;
+  }
+  .color-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .swatch {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform .15s, border-color .15s;
+  }
+  .swatch:hover { transform: scale(1.15); }
+  .swatch.active { border-color: #fff; transform: scale(1.15); }
+  .accessory-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .acc-btn {
+    background: #2a2a4a;
+    border: 2px solid transparent;
+    color: #eee;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: background .15s, border-color .15s;
+    text-align: left;
+  }
+  .acc-btn:hover { background: #3a3a5a; }
+  .acc-btn.active { border-color: #f8c8dc; background: #3a3a5a; }
+  .pattern-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .pattern-btn {
+    background: #2a2a4a;
+    border: 2px solid transparent;
+    color: #eee;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .85rem;
+    transition: background .15s, border-color .15s;
+  }
+  .pattern-btn:hover { background: #3a3a5a; }
+  .pattern-btn.active { border-color: #f8c8dc; background: #3a3a5a; }
+  .btn-export {
+    margin-top: 8px;
+    background: #f8c8dc;
+    color: #1a1a2e;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background .15s;
+  }
+  .btn-export:hover { background: #f5a0bf; }
+</style>
+</head>
+<body>
+
+<h1>Cat Character Creator</h1>
+
+<div class="app">
+  <div class="canvas-wrap">
+    <canvas id="catCanvas" width="500" height="550"></canvas>
+  </div>
+
+  <div class="controls">
+    <!-- Fur Color -->
+    <div>
+      <div class="section-title">Fur Color</div>
+      <div class="color-group" id="furColors"></div>
+    </div>
+
+    <!-- Fur Pattern -->
+    <div>
+      <div class="section-title">Fur Pattern</div>
+      <div class="pattern-group" id="furPatterns"></div>
+    </div>
+
+    <!-- Eye Color -->
+    <div>
+      <div class="section-title">Eye Color</div>
+      <div class="color-group" id="eyeColors"></div>
+    </div>
+
+    <!-- Accessories -->
+    <div>
+      <div class="section-title">Accessories</div>
+      <div class="accessory-group" id="accessories"></div>
+    </div>
+
+    <button class="btn-export" id="exportBtn">Save as PNG</button>
+  </div>
+</div>
+
+<script src="cat-creator.js"></script>
+</body>
+</html>
